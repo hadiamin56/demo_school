@@ -43,3 +43,11 @@ const vb=document.querySelector('.vbtn');if(vb){const v=vb.previousElementSiblin
 const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<button aria-label="Close">×</button><img alt="">';document.body.appendChild(lb);
 lb.onclick=()=>lb.classList.remove('on');
 document.addEventListener('click',e=>{const i=e.target.closest('.masonry img');if(i){lb.querySelector('img').src=i.src;lb.classList.add('on')}});
+/* decorative doodles */
+const dz=[
+`<svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 4l8 18 20 2-15 13 5 20-18-10-18 10 5-20L4 24l20-2z" fill="#f9e8a0" stroke="#f0c9a0" stroke-width="2" stroke-linejoin="round"/></svg>`,
+`<svg width="70" height="70" viewBox="0 0 70 70"><g fill="#ecdcdc"><circle cx="35" cy="14" r="13"/><circle cx="56" cy="35" r="13"/><circle cx="35" cy="56" r="13"/><circle cx="14" cy="35" r="13"/></g><circle cx="35" cy="35" r="10" fill="#f9e8a0"/></svg>`,
+`<svg width="90" height="30" viewBox="0 0 90 30"><path d="M3 20 Q15 2 27 15 T51 15 T75 15 T87 12" fill="none" stroke="#dfe6c6" stroke-width="7" stroke-linecap="round"/></svg>`,
+`<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" stroke="#dce4f2" stroke-width="9"/></svg>`];
+const pos=[['left:8%;top:18%',0,'0s'],['right:9%;top:14%',1,'-2s'],['left:14%;bottom:12%',2,'-4s'],['right:13%;bottom:18%',3,'-1s']];
+document.querySelectorAll('.hero,.page-hero').forEach(h=>pos.forEach(([p,i,d])=>{const s=document.createElement('span');s.className='doodle';s.style.cssText=p+';animation-delay:'+d;s.innerHTML=dz[i];h.appendChild(s)}));
