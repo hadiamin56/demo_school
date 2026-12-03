@@ -5,8 +5,8 @@ import { PageHero } from '../components/blocks.jsx'
 import { Field, Input, Chips, Check, FormShell } from '../components/Fields.jsx'
 import { CONTACT } from '../data/site.js'
 
-const steps = [['Enquire & tour', 'Fill the enquiry form or call us. Visit the campus, meet teachers and see a typical day.'], ['Meet & observe', 'Your child spends a relaxed trial hour with the class so we can see what they love.'], ['Submit documents', 'Share the required documents and complete the registration form.'], ['Confirm the seat', 'Pay the registration fee to reserve the seat and receive your welcome kit.'], ['Settling-in week', 'Short, gentle days help your child (and you) settle in comfortably.']]
-const plans = [['Little Learners', '6 – 18 months', '₹ 9,500', 'bg-sun', ['Gentle sensory routines', 'Daily parent updates', 'Half-day or full-day']], ['Tiny Explorers', '18 months – 3 years', '₹ 8,500', 'bg-sage', ['Play-based discovery', 'Language & music circles', 'Nutritious meals included']], ['Bright Beginnings', '3 – 5 years', '₹ 8,000', 'bg-blush', ['School-readiness skills', 'Art, STEM & outdoor play', 'Weekly progress notes']]]
+const steps = [['Enquire & tour', 'Fill the enquiry form or call us. Visit the campus, meet teachers and see a typical day.'], ['Meet & observe', 'Your child spends a relaxed trial hour with the class so we can see what they love.'], ['Submit documents', 'Share the required documents and complete the registration form.'], ['Confirm the seat', 'Complete the formalities to reserve the seat and receive your welcome kit.'], ['Settling-in week', 'Short, gentle days help your child (and you) settle in comfortably.']]
+const plans = [['Little Learners', '6 – 18 months', 'bg-sun', ['Gentle sensory routines', 'Daily parent updates', 'Half-day or full-day']], ['Tiny Explorers', '18 months – 3 years', 'bg-sage', ['Play-based discovery', 'Language & music circles', 'Nutritious meals included']], ['Bright Beginnings', '3 – 5 years', 'bg-blush', ['School-readiness skills', 'Art, STEM & outdoor play', 'Weekly progress notes']]]
 const docs = ['Birth certificate (copy)', 'Aadhaar card of child and parents (copy)', 'Immunisation record', '4 passport-size photographs of the child', 'Address proof', 'Emergency contact details']
 
 export default function Admissions() {
@@ -25,19 +25,17 @@ export default function Admissions() {
         </div>
       </Section>
       <Section className="!pt-0">
-        <SectionTitle tag="Programs & fees">Find the right fit</SectionTitle>
+        <SectionTitle tag="Our programs">Find the right fit</SectionTitle>
         <Stagger className="grid gap-5 md:grid-cols-3">
-          {plans.map(([n, a, amt, c, pts]) => (
+          {plans.map(([n, a, c, pts]) => (
             <Item key={n} className={`relative flex flex-col gap-3 overflow-hidden rounded-[30px] p-8 transition hover:-translate-y-2 hover:shadow-lift ${c}`}>
               <span className="absolute -right-10 -top-10 size-32 rounded-full bg-white/40" />
               <h3 className="text-2xl">{n}</h3><small className="opacity-65">{a}</small>
-              <div className="font-display text-[2.6rem] leading-none">{amt}<small className="font-sans text-base opacity-70"> / month</small></div>
               <ul className="my-1 grid gap-2 text-[0.93rem]">{pts.map((p) => <li key={p} className="flex items-center gap-2.5"><span className="grid size-[22px] place-items-center rounded-full bg-maroon text-white"><Icon name="check" className="size-3 stroke-[3.5]" /></span>{p}</li>)}</ul>
               <Button href="#enquire" className="mt-2 self-start">Enquire</Button>
             </Item>
           ))}
         </Stagger>
-        <p className="mt-5 text-center text-sm opacity-65">Sample fees for illustration — please confirm current fees with the admissions desk.</p>
       </Section>
       <Section className="!pt-0">
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
