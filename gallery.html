@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery – Kindergarten</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body data-page="gallery"><div id="header"></div><main>
+<section class="page-hero"><div class="container"><span class="tag">Gallery</span><h1>A day at Kindergarten</h1></div></section>
+<section class="container" style="padding-bottom:40px"><div class="masonry reveal" id="m"></div></section>
+<script>
+const c=['y','b','g','p','o'],e=['🧒','🧩','🎨','🧱','📚','🌈','🧸','🚂','🖍️','🧑‍🏫','🍎','⚽'],h=[360,220,260,300,240,340,230,280,250,320,240,300];
+document.getElementById('m').innerHTML=e.map((x,i)=>`<div class="ph ${c[i%5]}" style="height:${h[i]}px;font-size:3.5rem">${x}</div>`).join('');
+</script></main>
+<div id="footer"></div><script src="js/site.js"></script></body></html>
