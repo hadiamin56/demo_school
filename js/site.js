@@ -15,7 +15,7 @@ ${nav('about.html','about')}${nav('programs.html','programs')}${nav('news.html',
 const links=a=>a.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('');
 document.getElementById('footer').outerHTML=`<section class="cta"><div class="container"><div class="row"><h2>Give your child the<br>best start in life</h2><a class="btn light" href="contact.html">Schedule a tour →</a></div></div></section>
 <footer class="footer"><div class="container"><div class="cols">
-<div><h6>Contact</h6><p>${SCHOOL} Early Learning Center<br>245 Sunshine Avenue, Austin,<br>Texas 78758<br><br>(+001)-569-7856<br>hello@kindergarten.co</p></div>
+<div><h6>Contact</h6><p>${SCHOOL} Early Learning Center<br>14 MG Road, Indiranagar,<br>Bengaluru, Karnataka 560038<br><br>+91 80 4567 8901<br>hello@kindergarten.in</p></div>
 <div><h6>Pages</h6><ul>${links([['Home','index.html'],['About Us','about.html'],['Our Programs','programs.html'],['Gallery','gallery.html'],['News','news.html']])}</ul></div>
 <div><h6>Resource</h6><ul>${links([['Daily Plan','daily-plan.html'],['Contact','contact.html'],['Enrollment','contact.html'],['License','#']])}</ul></div>
 <div><h6>Programs</h6><ul>${links([['Story Time','programs.html'],['Sensory Play','programs.html'],['Building Blocks','programs.html']])}</ul></div>
