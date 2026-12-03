@@ -27,3 +27,19 @@ document.querySelector('.burger').onclick=()=>document.getElementById('menu').cl
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const f=document.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();f.innerHTML='<h3>Thank you!</h3><p>We\'ll get back to you very soon.</p>'};
+/* ---- improvements ---- */
+const hd=document.querySelector('.header');
+const fl=document.createElement('div');fl.className='float';
+fl.innerHTML='<a class="wa" href="https://wa.me/919845012345?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20tour" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a><button class="up" aria-label="Back to top">↑</button>';
+document.body.appendChild(fl);const up=fl.querySelector('.up');up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>{hd.classList.toggle('scrolled',scrollY>20);up.classList.toggle('show',scrollY>600)},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');document.getElementById('menu').classList.remove('show');lb&&lb.classList.remove('on')}});
+/* count-up stats */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';let t=0;const id=setInterval(()=>{t+=n/40;if(t>=n){t=n;clearInterval(id)}el.textContent=Math.round(t)+s},30)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+/* hero video pause */
+const vb=document.querySelector('.vbtn');if(vb){const v=vb.previousElementSibling;vb.onclick=()=>{if(v.paused){v.play();vb.textContent='❚❚'}else{v.pause();vb.textContent='▶'}}}
+/* gallery lightbox */
+const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<button aria-label="Close">×</button><img alt="">';document.body.appendChild(lb);
+lb.onclick=()=>lb.classList.remove('on');
+document.addEventListener('click',e=>{const i=e.target.closest('.masonry img');if(i){lb.querySelector('img').src=i.src;lb.classList.add('on')}});
