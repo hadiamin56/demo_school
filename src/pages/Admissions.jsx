@@ -46,7 +46,7 @@ export default function Admissions() {
         </div>
       </Section>
       <Section id="enquire" className="!pt-0">
-        <Reveal><div className="grid gap-10 rounded-[28px] bg-[#f1e9e3] p-8 md:grid-cols-[1fr_1.3fr] md:p-10">
+        <Reveal><div className="grid gap-10 rounded-[28px] bg-sand2 p-8 md:grid-cols-[1fr_1.3fr] md:p-10">
           <div><Tag>Enquire now</Tag><h2 className="text-3xl">Reserve a seat or<br />book a tour</h2><p className="mt-3 opacity-85">Share a few details and our admissions team will call you back within one working day.</p>
             <ul className="mt-9 grid gap-3">{[['phone', CONTACT.phone], ['clock', CONTACT.hours]].map(([i, t]) => <li key={t} className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-2xl bg-white shadow-soft"><Icon name={i} /></span>{t}</li>)}</ul></div>
           <FormShell thanks="Our admissions team will call you within one working day.">

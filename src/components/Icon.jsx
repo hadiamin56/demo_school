@@ -36,6 +36,7 @@ const PATHS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
   eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   quote: '<path d="M10 7H6a2 2 0 00-2 2v4h4v4H4m16-10h-4a2 2 0 00-2 2v4h4v4h-4" />',
+  snowflake: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>',
   leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>',
 }
 export default function Icon({ name, className = 'size-5' }) {

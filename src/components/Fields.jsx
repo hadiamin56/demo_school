@@ -44,7 +44,7 @@ export function FileInput() {
 export function FormShell({ thanks, children, className = '' }) {
   const [sent, setSent] = useState(false)
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className={`grid gap-4 rounded-[28px] bg-gradient-to-b from-[#f1e9e3] to-[#ebdfd7] p-7 ${className}`}>
+    <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className={`grid gap-4 rounded-[28px] bg-gradient-to-b from-sand2 to-sand p-7 ${className}`}>
       {sent ? (
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="py-10 text-center">
           <div className="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-sage"><Icon name="check" className="size-8" /></div>

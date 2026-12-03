@@ -11,7 +11,7 @@ export default function Contact() {
       <PageHero tag="Get in touch" title="Contact & Enrollment" crumb="Contact" />
       <div className="container-x -mt-8"><Reveal scale={0.95}><Photo name="09_contact_building" alt="Kindergarten building" className="h-[min(520px,55vw)] rounded-[34px] shadow-lift" hover={false} /></Reveal></div>
       <Section>
-        <Reveal><div className="grid gap-10 rounded-[28px] bg-[#f1e9e3] p-8 md:grid-cols-[1fr_1.3fr] md:p-10">
+        <Reveal><div className="grid gap-10 rounded-[28px] bg-sand2 p-8 md:grid-cols-[1fr_1.3fr] md:p-10">
           <div><h2 className="text-3xl">Contact details</h2><p className="mt-3 opacity-85">If you have any questions or need assistance simply fill out the form and our team will get back to you as soon as possible.</p>
             <ul className="mt-12 grid gap-3.5">{[['phone', CONTACT.mobile], ['mail', CONTACT.email], ['pin', CONTACT.address.join(', ') + ' 560038']].map(([i, t]) => <li key={t} className="flex items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white shadow-soft"><Icon name={i} /></span>{t}</li>)}</ul></div>
           <FormShell thanks="We’ll get back to you within one working day.">

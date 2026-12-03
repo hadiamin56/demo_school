@@ -20,7 +20,7 @@ function Hero() {
   const words = ['Where', 'little', 'minds']
   return (
     <section ref={ref} className="relative isolate overflow-hidden pb-24 pt-14">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_10%,#f9e8a0cc,transparent_38%),radial-gradient(circle_at_95%_25%,#dce4f2cc,transparent_40%),radial-gradient(circle_at_60%_100%,#ecdcdcaa,transparent_40%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_10%,color-mix(in_srgb,var(--color-sun)_75%,transparent),transparent_38%),radial-gradient(circle_at_95%_25%,color-mix(in_srgb,var(--color-sky)_75%,transparent),transparent_40%),radial-gradient(circle_at_60%_100%,color-mix(in_srgb,var(--color-blush)_70%,transparent),transparent_40%)]" />
       <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
         <div>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}><Tag>Play-based early learning · Bengaluru</Tag></motion.div>
@@ -43,7 +43,7 @@ function Hero() {
         </div>
         <motion.div style={{ y }} className="relative mx-auto w-full max-w-[480px] justify-self-center">
           <motion.span className="absolute -left-16 -top-8 -z-10 size-64 rounded-full bg-sun" animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 7, repeat: Infinity }} />
-          <motion.span className="absolute -bottom-6 -right-12 -z-10 size-48 rounded-full bg-[#f4d7d0]" animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 6, repeat: Infinity, delay: 1 }} />
+          <motion.span className="absolute -bottom-6 -right-12 -z-10 size-48 rounded-full bg-blush" animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 6, repeat: Infinity, delay: 1 }} />
           <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, delay: 0.2 }}
             className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[36px] border-8 border-white bg-black shadow-[0_34px_70px_rgb(79_37_48/0.22)]">
             <video ref={v} autoPlay muted loop playsInline preload="auto" poster={asset('images/hero-poster.jpg')} aria-label="Children learning and playing at Kindergarten" className="absolute inset-0 size-full object-cover"><source src={asset('videos/hero.mp4')} type="video/mp4" /></video>
@@ -146,7 +146,7 @@ export default function Home() {
 
       <Programs />
 
-      <section className="bg-[#efe8e2] py-24">
+      <section className="bg-sand py-24">
         <div className="container-x">
           <SectionTitle tag="Testimonials">Loved by families<br />trusted by parents</SectionTitle>
           <Stagger className="grid gap-5 md:grid-cols-3">

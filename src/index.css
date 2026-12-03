@@ -11,6 +11,8 @@
   --color-peach: #f0c9a0;
   --color-berry: #b5546b;
   --color-coral: #e0866a;
+  --color-sand: #efe8e2;
+  --color-sand2: #f1e9e3;
   --font-display: 'Fredoka', 'Quicksand', sans-serif;
   --font-sans: 'Quicksand', system-ui, sans-serif;
   --shadow-soft: 0 10px 30px rgb(79 37 48 / 0.08);
@@ -22,11 +24,31 @@
   @keyframes marquee { to { transform: translateX(-50%); } }
 }
 
+/* ---------- Seasonal themes: override the palette ---------- */
+:root[data-theme='winter'] {
+  --color-cream: #e6eef8; --color-maroon: #1f3b5c; --color-maroon-dark: #142a44;
+  --color-sun: #d6e9f8; --color-sage: #d3ece6; --color-blush: #e4def2; --color-sky: #c9ddf3; --color-peach: #a9cdee;
+  --color-berry: #4a82c4; --color-coral: #78a6dc; --color-sand: #dbe6f3; --color-sand2: #dfe9f5;
+}
+:root[data-theme='summer'] {
+  --color-cream: #fff7e3; --color-maroon: #0f4a5a; --color-maroon-dark: #0a3440;
+  --color-sun: #ffe38a; --color-sage: #c6efd6; --color-blush: #ffd5c2; --color-sky: #bfe8f6; --color-peach: #ffb56b;
+  --color-berry: #ff7551; --color-coral: #ffa23a; --color-sand: #fdeecb; --color-sand2: #fff0cf;
+}
+:root[data-theme='autumn'] {
+  --color-cream: #f8eee0; --color-maroon: #5a2b14; --color-maroon-dark: #3d1c0d;
+  --color-sun: #f6d48a; --color-sage: #dbd99f; --color-blush: #efcbb0; --color-sky: #e6d6c0; --color-peach: #e6a363;
+  --color-berry: #c2552a; --color-coral: #d9822b; --color-sand: #efe0cb; --color-sand2: #f1e3cf;
+}
+html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .6s ease, color .6s ease, border-color .6s ease, fill .6s ease !important;
+}
+
 @layer base {
   html { scroll-behavior: smooth; scrollbar-color: #d8c6bb #f6f1ed; overflow-x: clip; }
   body {
     @apply bg-cream font-sans text-maroon antialiased;
-    background-image: radial-gradient(#e9ddd455 1.5px, transparent 1.5px);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-maroon) 7%, transparent) 1.5px, transparent 1.5px);
     background-size: 28px 28px;
     overflow-x: clip;
     font-size: 17px;

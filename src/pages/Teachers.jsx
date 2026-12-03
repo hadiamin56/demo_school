@@ -33,7 +33,7 @@ export function TeacherDetails() {
       <PageHero title={t.name} crumb={t.name} sub={t.role} />
       <Section className="!pt-4">
         <div className="grid items-start gap-14 md:grid-cols-2">
-          <Reveal x={-30}><div className="rounded-t-[240px] rounded-b-3xl bg-[#f1e9e3] p-3.5"><Photo name={t.img} alt={t.name} className="h-[480px] rounded-t-[230px] rounded-b-2xl" /></div>
+          <Reveal x={-30}><div className="rounded-t-[240px] rounded-b-3xl bg-sand2 p-3.5"><Photo name={t.img} alt={t.name} className="h-[480px] rounded-t-[230px] rounded-b-2xl" /></div>
             <div className="mt-4 flex items-center gap-3 text-sm">Follow on {['facebook', 'instagram', 'youtube'].map((s) => <a key={s} href="#" aria-label={s} className="grid size-8 place-items-center rounded-full bg-sun transition hover:scale-110"><Icon name={s} className="size-4" /></a>)}</div></Reveal>
           <Reveal x={30}>
             <h3 className="text-xl">About</h3><p className="mb-6 mt-2 opacity-85">{t.about}</p>

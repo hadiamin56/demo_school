@@ -5,6 +5,8 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import Icon from './Icon.jsx'
 import { CONTACT } from '../data/site.js'
+import SeasonFX from './SeasonFX.jsx'
+import ThemeSwitcher from './ThemeSwitcher.jsx'
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
@@ -41,6 +43,8 @@ export default function Layout() {
       </AnimatePresence>
       <Footer />
       <Floating />
+      <SeasonFX />
+      <ThemeSwitcher />
     </>
   )
 }

@@ -15,7 +15,7 @@ export const Doodles = () => doodles.map((x, i) => <span key={i} className={`poi
 export function PageHero({ tag, title, sub, crumb }) {
   return (
     <section className="relative isolate overflow-hidden pb-28 pt-20 text-center [clip-path:ellipse(75%_100%_at_50%_0)]">
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_15%_30%,#f9e8a0aa,transparent_40%),radial-gradient(circle_at_85%_20%,#dce4f2cc,transparent_40%),radial-gradient(circle_at_70%_80%,#ecdcdcaa,transparent_40%)]" />
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_15%_30%,color-mix(in_srgb,var(--color-sun)_75%,transparent),transparent_40%),radial-gradient(circle_at_85%_20%,color-mix(in_srgb,var(--color-sky)_75%,transparent),transparent_40%),radial-gradient(circle_at_70%_80%,color-mix(in_srgb,var(--color-blush)_70%,transparent),transparent_40%)]" />
       <Doodles />
       <div className="container-x">
         <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} aria-label="Breadcrumb" className="mx-auto mb-5 flex w-max max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-1.5 text-sm shadow-[0_2px_0_#eadfd7]">
