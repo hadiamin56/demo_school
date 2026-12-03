@@ -9,7 +9,7 @@ const S=[['9:00 AM – 9:50 AM','y','Morning Welcome','Children arrive with smil
 ['2:00 PM – 5:00 PM','p','Play, Create & Home Time','Outdoor play, art and music fill the afternoon before a warm goodbye and a reflection on the day.',['Outdoor play','Music and movement','Parent pick-up']]];
 const tabs=document.getElementById('tabs'),pan=document.getElementById('panels');
 days.forEach((d,i)=>{tabs.innerHTML+=`<button class="${i?'':'on'}" data-i="${i}">${d}</button>`;
-pan.innerHTML+=`<div class="day-panel ${i?'':'on'}">${S.map(s=>`<div class="plan"><span class="tag ${'abc'}" style="background:var(--${{y:'yellow',b:'blue',g:'green',p:'pink'}[s[1]]})">${s[0]}</span><h3>${s[2]}</h3><p>${s[3]}</p><ul>${s[4].map(x=>`<li>✦ ${x}</li>`).join('')}</ul></div>`).join('')}</div>`});
+pan.innerHTML+=`<div class="day-panel ${i?'':'on'}">${S.map(s=>`<div class="plan"><span class="tag ${'abc'}" style="background:var(--${{y:'yellow',b:'blue',g:'green',p:'pink'}[s[1]]})">${s[0]}</span><h3>${s[2]}</h3><p>${s[3]}</p><ul>${s[4].map(x=>`<li><span class="ico xs" data-ic="check"></span>${x}</li>`).join('')}</ul></div>`).join('')}</div>`});
 tabs.onclick=e=>{const i=e.target.dataset.i;if(i==null)return;[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j==i));[...pan.children].forEach((p,j)=>p.classList.toggle('on',j==i))};
 </script></main>
 <div id="footer"></div><script src="js/site.js"></script></body></html>
