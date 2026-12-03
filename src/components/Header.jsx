@@ -7,7 +7,7 @@ import { Button } from './ui.jsx'
 import { SCHOOL, NAV_DISCOVER, NAV_FAMILIES } from '../data/site.js'
 
 export const Logo = ({ light }) => (
-  <Link to="/" className="flex items-center gap-2.5 font-display text-[1.6rem] font-semibold">
+  <Link to="/" className="flex items-center gap-2.5 font-display text-[1.45rem] font-semibold sm:text-[1.6rem]">
     <i className="grid size-[26px] animate-spin-slow place-items-center rounded-full border-[3px] border-peach after:size-1.5 after:rounded-full after:bg-peach after:content-['']" />
     <span className={light ? 'text-white' : ''}>{SCHOOL}</span>
   </Link>
@@ -72,7 +72,7 @@ export default function Header() {
           {main.map(([t, to]) => <NavLink key={to} to={to} className={linkCls}>{t}</NavLink>)}
         </nav>
         <div className="flex items-center gap-2">
-          <Button to="/contact" className="!py-3 hidden !shadow-none sm:inline-flex hover:!translate-y-[-1px]">Schedule a tour</Button>
+          <div className="hidden sm:block"><Button to="/contact" className="!py-3 !shadow-none hover:!translate-y-[-1px]">Schedule a tour</Button></div>
           <button className="grid size-11 place-items-center rounded-full lg:hidden" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
             <Icon name={mobile ? 'close' : 'menu'} className="size-7" />
           </button>

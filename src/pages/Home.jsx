@@ -34,7 +34,7 @@ function Hero() {
           </h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mb-8 max-w-[520px] text-xl opacity-90">A warm, joyful place for children aged 6 months to 5 years to play, explore and grow, guided by teachers who treat every child like their own.</motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="flex flex-wrap gap-3.5">
-            <Button to="/contact" arrow>Schedule a tour</Button><Button to="/programs" variant="ghost">Explore programs</Button>
+            <Button to="/contact" arrow className="w-full justify-center sm:w-auto">Schedule a tour</Button><Button to="/programs" variant="ghost" className="w-full justify-center sm:w-auto">Explore programs</Button>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-9 flex items-center gap-4">
             <div className="flex">{['03_portrait_of_a_child', '07_gallery_01', '07_gallery_05', '07_gallery_11'].map((n, i) => <img key={n} src={asset(`images/${n}.jpg`)} alt="" className={`size-11 rounded-full border-[3px] border-cream object-cover ${i ? '-ml-3' : ''}`} />)}</div>
@@ -114,7 +114,7 @@ export default function Home() {
     <>
       <Hero />
       <Reveal className="container-x pb-10 pt-2 text-center">
-        <p className="mx-auto max-w-3xl font-display text-[1.6rem] font-normal leading-snug">Where every child is encouraged to learn, play, and grow in a joyful environment. We inspire curiosity, build confidence and create meaningful experiences every day.</p>
+        <p className="mx-auto max-w-3xl font-display text-[1.3rem] font-normal leading-snug md:text-[1.6rem]">Where every child is encouraged to learn, play, and grow in a joyful environment. We inspire curiosity, build confidence and create meaningful experiences every day.</p>
       </Reveal>
       <div className="my-12"><Marquee words={['Play', 'Learn', 'Explore', 'Create', 'Grow', 'Smile', 'Imagine', 'Discover']} /></div>
 
@@ -165,9 +165,9 @@ export default function Home() {
 
       <Section className="!pt-0">
         <SectionTitle>Simple steps to enroll</SectionTitle>
-        <Stagger className="grid gap-4 md:grid-cols-4">
+        <Stagger className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {[['Schedule a tour', 'bg-sun', 'calendar'], ['Get to know our teachers', 'bg-sage', 'users'], ['Complete enrollment', 'bg-blush', 'file'], ['Welcome to Kindergarten', 'bg-sky', 'heart']].map(([t, c, ic], i) => (
-            <Item key={t} className={`relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-[28px] p-6 ${c} transition hover:-translate-y-1.5 hover:shadow-lift`}>
+            <Item key={t} className={`relative flex min-h-[150px] flex-col justify-between gap-6 overflow-hidden rounded-[24px] p-4 md:min-h-[200px] md:rounded-[28px] md:p-6 ${c} transition hover:-translate-y-1.5 hover:shadow-lift`}>
               <span className="absolute -right-8 -top-8 size-28 rounded-full bg-white/40" />
               <div className="flex items-center justify-between"><b className="font-display text-sm opacity-60">0{i + 1}</b><Icon name={ic} className="size-6" /></div><p className="font-display text-xl">{t}</p>
             </Item>

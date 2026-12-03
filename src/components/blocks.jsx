@@ -14,7 +14,7 @@ export const Doodles = () => doodles.map((x, i) => <span key={i} className={`poi
 
 export function PageHero({ tag, title, sub, crumb }) {
   return (
-    <section className="relative isolate overflow-hidden pb-28 pt-20 text-center [clip-path:ellipse(75%_100%_at_50%_0)]">
+    <section className="relative isolate overflow-hidden pb-20 pt-12 text-center md:pb-28 md:pt-20 [clip-path:ellipse(75%_100%_at_50%_0)]">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_15%_30%,color-mix(in_srgb,var(--color-sun)_75%,transparent),transparent_40%),radial-gradient(circle_at_85%_20%,color-mix(in_srgb,var(--color-sky)_75%,transparent),transparent_40%),radial-gradient(circle_at_70%_80%,color-mix(in_srgb,var(--color-blush)_70%,transparent),transparent_40%)]" />
       <Doodles />
       <div className="container-x">

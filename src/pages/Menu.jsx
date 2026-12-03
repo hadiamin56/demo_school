@@ -13,8 +13,8 @@ export default function Menu() {
     <>
       <PageHero tag="Healthy kitchen" title={<>This week’s<br />menu</>} crumb="Weekly Menu" sub="Freshly cooked vegetarian meals, planned by a nutritionist. Allergies and special diets are always catered for." />
       <Section className="!pt-2">
-        <div className="mx-auto mb-9 flex w-max max-w-full gap-1.5 overflow-x-auto rounded-full bg-sand p-1.5">
-          {days.map((x) => <button key={x} onClick={() => setD(x)} className={`relative rounded-full px-5 py-2.5 font-semibold transition ${d === x ? 'text-white' : 'hover:bg-white/60'}`}>{d === x && <motion.span layoutId="menutab" className="absolute inset-0 rounded-full bg-maroon" />}<span className="relative">{x}</span></button>)}
+        <div className="mx-auto mb-9 flex w-max max-w-full gap-0.5 sm:gap-1.5 overflow-x-auto rounded-full bg-sand p-1.5">
+          {days.map((x) => <button key={x} onClick={() => setD(x)} className={`relative shrink-0 rounded-full px-2.5 py-2.5 font-semibold transition sm:px-5 ${d === x ? 'text-white' : 'hover:bg-white/60'}`}>{d === x && <motion.span layoutId="menutab" className="absolute inset-0 rounded-full bg-maroon" />}<span className="relative"><span className="sm:hidden">{x.slice(0, 3)}</span><span className="hidden sm:inline">{x}</span></span></button>)}
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={d} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="mx-auto grid max-w-[900px] gap-5 md:grid-cols-3">

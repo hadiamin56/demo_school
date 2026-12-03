@@ -14,9 +14,9 @@ export function Programs() {
         <Stagger className="grid gap-5 md:grid-cols-2">
           {programs.map((p) => (
             <Item key={p.slug}>
-              <Link to={`/programs/${p.slug}`} className={`group grid min-h-[230px] grid-cols-[42%_1fr] overflow-hidden rounded-[30px] ${p.color} transition hover:-translate-y-1.5 hover:shadow-lift`}>
-                <Photo name={p.img} alt={p.name} />
-                <div className="flex flex-col justify-between gap-3 p-6"><div><h3 className="text-2xl">{p.name}</h3><small className="opacity-60">{p.age}</small><p className="mt-2 text-sm opacity-80">{p.short}</p></div><span className="flex w-max items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold">Show details <Icon name="arrow" className="size-3.5 transition group-hover:translate-x-1" /></span></div>
+              <Link to={`/programs/${p.slug}`} className={`group grid min-h-[230px] overflow-hidden rounded-[30px] sm:grid-cols-[42%_1fr] ${p.color} transition hover:-translate-y-1.5 hover:shadow-lift`}>
+                <Photo name={p.img} alt={p.name} className="h-48 sm:h-auto" />
+                <div className="flex flex-col justify-between gap-4 p-6"><div><h3 className="text-2xl">{p.name}</h3><small className="opacity-60">{p.age}</small><p className="mt-2 text-sm opacity-80">{p.short}</p></div><span className="flex w-max items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold">Show details <Icon name="arrow" className="size-3.5 transition group-hover:translate-x-1" /></span></div>
               </Link>
             </Item>
           ))}

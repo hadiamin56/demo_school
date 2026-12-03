@@ -20,7 +20,7 @@ export function CTA() {
         <Reveal scale={0.94}>
           <div className="relative grid overflow-hidden rounded-[40px] bg-gradient-to-br from-coral via-berry to-[#7b3a55] text-white shadow-[0_30px_70px_rgb(79_37_48/0.25)] md:grid-cols-[1.2fr_.8fr]">
             <motion.span className="absolute -bottom-36 -left-24 size-80 rounded-full bg-white/10" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 8, repeat: Infinity }} />
-            <div className="relative p-9 md:p-14">
+            <div className="relative p-7 sm:p-9 md:p-14">
               <Tag className="!border-transparent !bg-white/20 !shadow-none">Admissions 2026–27</Tag>
               <h2 className="text-[clamp(2rem,4vw,3.2rem)]">Give your child the<br />best start in life</h2>
               <p className="mb-7 mt-4 max-w-md opacity-90">Come and see our classrooms, meet our teachers and watch children at play. Tours take just 30 minutes.</p>
@@ -38,10 +38,10 @@ export default function Footer() {
   return (
     <>
       <CTA />
-      <footer className="bg-gradient-to-b from-maroon to-maroon-dark pb-8 pt-48 text-white">
+      <footer className="bg-gradient-to-b from-maroon to-maroon-dark pb-8 pt-44 text-white md:pt-48">
         <div className="container-x">
-          <div className="grid gap-10 text-sm md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-            <div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 text-sm md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
+            <div className="col-span-2 md:col-span-1">
               <Logo light />
               <p className="mt-4 leading-7 opacity-85">{CONTACT.address[0]},<br />{CONTACT.address[1]}<br /><br /><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="hover:underline">{CONTACT.phone}</a><br /><a href={`mailto:${CONTACT.email}`} className="hover:underline">{CONTACT.email}</a></p>
               <div className="mt-5 flex gap-2.5">

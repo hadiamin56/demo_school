@@ -17,8 +17,8 @@ export default function About() {
 
       <Section>
         <div className="grid gap-10 md:grid-cols-[200px_1fr]">
-          <Tag>Our mission</Tag>
-          <Reveal className="space-y-5 font-display text-2xl font-normal leading-snug">
+          <Tag className="justify-self-start self-start">Our mission</Tag>
+          <Reveal className="space-y-5 font-display text-xl font-normal leading-snug md:text-2xl">
             <p>Our mission is to create a warm, welcoming place where every child feels safe, valued, and excited to learn. Through play, creativity, and meaningful everyday experiences.</p>
             <p className="opacity-80">We help children build confidence, develop new skills, and discover the joy of learning at their own pace. We believe every little step matters.</p>
           </Reveal>
@@ -29,7 +29,7 @@ export default function About() {
         <SectionTitle>We create for every age group</SectionTitle>
         <Stagger className="grid gap-5 md:grid-cols-3">
           {[['Little Learners', '6 – 18 months', 'A gentle start filled with cuddles, sensory play, and caring routines.', 'bg-sun'], ['Tiny Explorers', '18 months – 3 years', 'As children grow more curious and independent, we help them through play.', 'bg-sage'], ['Bright Beginnings', '3 – 5 years', 'Fun, meaningful activities help children build early skills and get ready for school.', 'bg-blush']].map(([t, a, d, c]) => (
-            <Item key={t} className={`relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[28px] p-7 ${c} transition hover:-translate-y-1.5 hover:shadow-lift`}>
+            <Item key={t} className={`relative flex min-h-[190px] flex-col justify-between gap-6 overflow-hidden rounded-[28px] p-6 md:min-h-[250px] md:p-7 ${c} transition hover:-translate-y-1.5 hover:shadow-lift`}>
               <span className="absolute -right-8 -top-8 size-28 rounded-full bg-white/40" />
               <div><h3 className="text-2xl">{t}</h3><small className="opacity-65">({a})</small></div><p>{d}</p>
             </Item>

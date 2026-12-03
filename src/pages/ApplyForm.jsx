@@ -9,7 +9,7 @@ const sel = (opts) => opts.map((o) => <option key={o}>{o}</option>)
 
 function Group({ title, n, children }) {
   return (
-    <fieldset className="grid gap-4 rounded-3xl bg-white/70 p-6 disabled:pointer-events-none">
+    <fieldset className="grid gap-4 rounded-3xl bg-white/70 p-4 sm:p-6 disabled:pointer-events-none">
       <legend className="float-left mb-1 flex items-center gap-3 font-display text-xl"><span className="grid size-8 place-items-center rounded-full bg-maroon text-sm text-white">{n}</span>{title}</legend>
       <div className="clear-both grid gap-4">{children}</div>
     </fieldset>
@@ -49,7 +49,7 @@ export default function ApplyForm({ ready, docsDone, docsTotal }) {
             <div className="flex flex-wrap justify-center gap-3"><Button onClick={() => window.print()} variant="ghost">Print / save</Button><Button to="/" arrow>Back to home</Button></div>
           </motion.div>
         ) : (
-          <motion.form key="form" onSubmit={submit} initial={false} className="relative rounded-[30px] bg-gradient-to-b from-sand2 to-sand p-6 md:p-10">
+          <motion.form key="form" onSubmit={submit} initial={false} className="relative rounded-[30px] bg-gradient-to-b from-sand2 to-sand p-3 sm:p-6 md:p-10">
             <fieldset disabled={!ready || sending} className={`grid gap-5 transition duration-500 ${ready ? '' : 'select-none opacity-40 blur-[3px]'}`} aria-hidden={!ready}>
               <Group n="1" title="Child’s details">
                 <div className="grid gap-4 sm:grid-cols-2">

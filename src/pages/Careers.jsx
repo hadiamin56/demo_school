@@ -22,7 +22,7 @@ export default function Careers() {
         </Stagger>
       </Section>
       <Section id="apply" className="!pt-0">
-        <Reveal><div className="grid gap-10 rounded-[28px] bg-sand2 p-8 md:grid-cols-[1fr_1.3fr] md:p-10">
+        <Reveal><div className="grid gap-10 rounded-[28px] bg-sand2 p-4 sm:p-8 md:grid-cols-[1fr_1.3fr] md:p-10">
           <div><Tag>Apply</Tag><h2 className="text-3xl">Tell us about you</h2><p className="mt-3 opacity-85">Send your details and CV. We’ll be in touch if there’s a good match.</p><p className="mt-9 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-2xl bg-white shadow-soft"><Icon name="mail" /></span>{CONTACT.careers}</p></div>
           <FormShell thanks="We have received your application and will be in touch soon.">
             <div className="grid gap-4 sm:grid-cols-2"><Field label="Full name"><Input required placeholder="Your name" /></Field><Field label="Phone"><Input required type="tel" placeholder="+91 98450 12345" /></Field></div>
