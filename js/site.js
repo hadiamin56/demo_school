@@ -8,7 +8,7 @@ document.getElementById('header').outerHTML=`<header class="header"><div class="
 <a class="logo" href="index.html"><i></i>${SCHOOL}</a>
 <ul class="menu" id="menu">
 <li class="dd"><button type="button" aria-expanded="false">Pages</button>
-<div class="mega"><ul>${li(pages)}</ul><ul>${li(pages2)}</ul><div class="ph o">🏫<a class="btn" href="contact.html">Schedule a tour</a></div></div></li>
+<div class="mega"><ul>${li(pages)}</ul><ul>${li(pages2)}</ul><div class="ph o"><img src="images/09_contact_building.jpg" alt="Kindergarten"><a class="btn" href="contact.html">Schedule a tour</a></div></div></li>
 ${nav('about.html','about')}${nav('programs.html','programs')}${nav('news.html','news')}${nav('contact.html','contact')}
 </ul>
 <a class="btn" href="contact.html">Schedule a tour</a><button class="burger" aria-label="Menu">☰</button></div></header>`;
