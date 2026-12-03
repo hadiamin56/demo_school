@@ -185,7 +185,7 @@ export default function Home() {
       </Section>
 
       <Section className="!pt-0">
-        <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+        <div className="grid gap-4 md:gap-12 md:grid-cols-[1fr_1.5fr]">
           <SectionTitle tag="FAQ" center={false}>Frequently<br />asked questions</SectionTitle>
           <Accordion items={faqs.slice(3, 7)} />
         </div>

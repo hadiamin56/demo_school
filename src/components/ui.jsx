@@ -19,14 +19,14 @@ export function Button({ to, href, variant = 'primary', arrow, children, classNa
 }
 export function Tag({ children, className = '' }) {
   return (
-    <span className={`mb-4 inline-flex items-center gap-2 rounded-full border border-[#eadfd7] bg-white py-1 pl-3 pr-4 text-[0.68rem] font-semibold uppercase tracking-[0.12em] shadow-[0_2px_0_#eadfd7] ${className}`}>
+    <span className={`mb-3 inline-flex items-center gap-2 rounded-full border border-[#eadfd7] bg-white py-1 pl-3 pr-4 text-[0.68rem] font-semibold uppercase tracking-[0.12em] shadow-[0_2px_0_#eadfd7] ${className}`}>
       <span className="size-1.5 rounded-full bg-peach" />{children}
     </span>
   )
 }
 export function SectionTitle({ tag, children, sub, center = true, className = '' }) {
   return (
-    <Reveal className={`mb-9 md:mb-12 ${center ? 'text-center' : ''} ${className}`}>
+    <Reveal className={`mb-5 md:mb-12 ${center ? 'text-center' : ''} ${className}`}>
       {tag && <Tag>{tag}</Tag>}
       <h2 className="text-[clamp(2rem,4.2vw,3rem)]">{children}</h2>
       {center && <div className="squiggle mx-auto mt-4 h-2.5 w-[90px]" />}
@@ -34,7 +34,7 @@ export function SectionTitle({ tag, children, sub, center = true, className = ''
     </Reveal>
   )
 }
-export const Section = ({ children, className = '', id }) => <section id={id} className={`py-14 md:py-24 ${className}`}><div className="container-x">{children}</div></section>
+export const Section = ({ children, className = '', id }) => <section id={id} className={`py-8 md:py-24 ${className}`}><div className="container-x">{children}</div></section>
 
 export function Photo({ name, alt = '', className = '', hover = true, ...rest }) {
   return (

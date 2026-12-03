@@ -16,7 +16,7 @@ export default function About() {
       <div className="container-x -mt-10"><Reveal scale={0.95}><div className="relative h-[min(520px,60vw)] overflow-hidden rounded-[34px] shadow-lift"><motion.img style={{ scale }} src={asset('images/02_about_hero.jpg')} alt="Teacher reading to children" className="size-full object-cover" /></div></Reveal></div>
 
       <Section>
-        <div className="grid gap-10 md:grid-cols-[200px_1fr]">
+        <div className="grid gap-3 md:gap-10 md:grid-cols-[200px_1fr]">
           <Tag className="justify-self-start self-start">Our mission</Tag>
           <Reveal className="space-y-5 font-display text-xl font-normal leading-snug md:text-2xl">
             <p>Our mission is to create a warm, welcoming place where every child feels safe, valued, and excited to learn. Through play, creativity, and meaningful everyday experiences.</p>
@@ -61,15 +61,15 @@ export default function About() {
 
       <Section className="!pt-0">
         <SectionTitle tag="Meet the team">Meet our caring staff</SectionTitle>
-        <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
           {teachers.map((t) => (
             <Item key={t.slug}><Link to={`/teachers/${t.slug}`} className="group block rounded-[28px] bg-white p-2.5 pb-5 shadow-soft transition hover:-translate-y-2 hover:shadow-lift">
-              <Photo name={t.img} alt={t.name} className="mb-3 h-64 rounded-t-[200px] rounded-b-[20px]" /><p className="px-2 font-semibold">{t.name}</p><small className="px-2 opacity-70">{t.role}</small></Link></Item>
+              <Photo name={t.img} alt={t.name} className="mb-3 h-44 md:h-64 rounded-t-[200px] rounded-b-[20px]" /><p className="px-2 font-semibold">{t.name}</p><small className="px-2 opacity-70">{t.role}</small></Link></Item>
           ))}
         </Stagger>
       </Section>
 
-      <Section className="!pt-0"><div className="grid gap-12 md:grid-cols-[1fr_1.5fr]"><SectionTitle tag="FAQ" center={false}>Frequently<br />asked questions</SectionTitle><Accordion items={faqs.slice(0, 4)} /></div></Section>
+      <Section className="!pt-0"><div className="grid gap-4 md:gap-12 md:grid-cols-[1fr_1.5fr]"><SectionTitle tag="FAQ" center={false}>Frequently<br />asked questions</SectionTitle><Accordion items={faqs.slice(0, 4)} /></div></Section>
     </>
   )
 }

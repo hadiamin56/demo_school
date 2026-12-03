@@ -43,7 +43,7 @@ export default function Header() {
   }, [])
 
   return (
-    <motion.header initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="sticky top-3 z-50 px-4">
+    <motion.header initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="sticky top-3 z-50 hidden px-4 lg:block">
       <div className={`relative mx-auto mt-3 flex max-w-[1200px] items-center justify-between rounded-full bg-white py-2.5 pl-5 pr-3 transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_rgb(79_37_48/0.14)]' : 'shadow-[0_4px_20px_rgb(79_37_48/0.05)]'}`}>
         <Logo />
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">

@@ -14,16 +14,16 @@ export const Doodles = () => doodles.map((x, i) => <span key={i} className={`poi
 
 export function PageHero({ tag, title, sub, crumb }) {
   return (
-    <section className="relative isolate overflow-hidden pb-20 pt-12 text-center md:pb-28 md:pt-20 [clip-path:ellipse(75%_100%_at_50%_0)]">
+    <section className="relative isolate overflow-hidden pb-10 pt-6 text-center md:pb-28 md:pt-20 md:[clip-path:ellipse(75%_100%_at_50%_0)]">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_15%_30%,color-mix(in_srgb,var(--color-sun)_75%,transparent),transparent_40%),radial-gradient(circle_at_85%_20%,color-mix(in_srgb,var(--color-sky)_75%,transparent),transparent_40%),radial-gradient(circle_at_70%_80%,color-mix(in_srgb,var(--color-blush)_70%,transparent),transparent_40%)]" />
       <Doodles />
       <div className="container-x">
-        <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} aria-label="Breadcrumb" className="mx-auto mb-5 flex w-max max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-1.5 text-sm shadow-[0_2px_0_#eadfd7]">
+        <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} aria-label="Breadcrumb" className="mx-auto mb-5 hidden w-max max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-1.5 text-sm md:flex shadow-[0_2px_0_#eadfd7]">
           <Link to="/" className="hover:opacity-60">Home</Link><span className="opacity-40">/</span><b className="font-semibold">{crumb || title}</b>
         </motion.nav>
         {tag && <div><Tag>{tag}</Tag></div>}
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="gradient-text pb-1 text-[clamp(2.4rem,6vw,4.5rem)]">{title}</motion.h1>
-        {sub && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mx-auto mt-4 max-w-xl text-lg opacity-85">{sub}</motion.p>}
+        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="gradient-text pb-1 text-[clamp(2rem,6vw,4.5rem)]">{title}</motion.h1>
+        {sub && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mx-auto mt-3 max-w-xl text-base opacity-85 md:mt-4 md:text-lg">{sub}</motion.p>}
       </div>
     </section>
   )

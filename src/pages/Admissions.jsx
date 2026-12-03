@@ -49,7 +49,7 @@ export default function Admissions() {
         </Stagger>
       </Section>
       <Section id="checklist" className="!pt-0 scroll-mt-24">
-        <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+        <div className="grid gap-4 md:gap-12 md:grid-cols-[1fr_1.5fr]">
           <Reveal className="md:sticky md:top-32 md:self-start"><Tag>Checklist</Tag><h2 className="text-4xl">Documents<br />you’ll need</h2><p className="mt-4 opacity-80">Tick each document once you have it ready. When everything is ticked, the application form unlocks.</p>
             <div className="mt-7 rounded-3xl bg-white p-5 shadow-soft">
               <div className="mb-2 flex items-center justify-between text-sm font-semibold"><span>{ready ? 'All documents ready!' : 'Documents ready'}</span><span>{count} / {docs.length}</span></div>

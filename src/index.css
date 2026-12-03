@@ -64,7 +64,7 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 }
 
 @layer components {
-  .container-x { @apply mx-auto w-full max-w-[1200px] px-6; }
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
   .field {
     @apply w-full appearance-none rounded-2xl border-2 border-transparent bg-white px-4 py-3.5 shadow-[0_2px_0_#eadfd7] outline-none transition placeholder:text-maroon/40 hover:border-blush focus:border-maroon focus:ring-4 focus:ring-peach/40;
   }
@@ -79,6 +79,18 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 @media (max-width: 640px) {
   h1 br, h2 br { content: " "; }
 }
+
+/* ---------- Touch / app feel ---------- */
+@media (pointer: coarse) {
+  html { scroll-behavior: auto; -webkit-tap-highlight-color: transparent; }
+  body { overscroll-behavior-y: contain; -webkit-user-select: none; user-select: none; }
+  input, textarea, select, p, h1, h2, h3, li { -webkit-user-select: text; user-select: text; }
+  ::-webkit-scrollbar { display: none; }
+  a, button, [role=button] { touch-action: manipulation; }
+  .press, a[class*='rounded-full'], button[class*='rounded-full'], a[class*='rounded-3xl'], a[class*='rounded-2xl'] { transition: transform .15s ease, opacity .15s ease, background-color .2s ease; }
+  .press:active, a[class*='rounded-full']:active, button[class*='rounded-full']:active, a[class*='rounded-3xl']:active, a[class*='rounded-2xl']:active { transform: scale(.96); opacity: .88; }
+}
+.press { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

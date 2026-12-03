@@ -1,0 +1,12 @@
+{
+  "name": "Kindergarten – Early Learning Center",
+  "short_name": "Kindergarten",
+  "description": "A warm, play-based early learning center in Bengaluru.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1ed",
+  "theme_color": "#4f2530",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
