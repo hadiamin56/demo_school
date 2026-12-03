@@ -8,7 +8,7 @@ export function Reveal({ children, delay = 0, y = 32, x = 0, className = '', as 
   const Comp = motion[as]
   return (
     <Comp className={className} initial={{ opacity: 0, y, x, scale: scale === 1 ? 1 : 0.94 }} whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
-      viewport={{ once, margin: '-80px' }} transition={{ duration: 0.7, delay, ease }}>
+      viewport={{ once, margin: '0px 0px -30px 0px' }} transition={{ duration: 0.5, delay: Math.min(delay, 0.2), ease }}>
       {children}
     </Comp>
   )
@@ -17,7 +17,7 @@ export function Reveal({ children, delay = 0, y = 32, x = 0, className = '', as 
 /** Container that staggers children when scrolled into view */
 export function Stagger({ children, className = '', gap = 0.09, delay = 0 }) {
   return (
-    <motion.div className={className} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
+    <motion.div className={className} initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -30px 0px' }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: gap, delayChildren: delay } } }}>
       {children}
     </motion.div>
@@ -26,7 +26,7 @@ export function Stagger({ children, className = '', gap = 0.09, delay = 0 }) {
 export function Item({ children, className = '', as = 'div', ...rest }) {
   const Comp = motion[as]
   return (
-    <Comp className={className} variants={{ hidden: { opacity: 0, y: 34, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease } } }} {...rest}>
+    <Comp className={className} variants={{ hidden: { opacity: 0, y: 34, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease } } }} {...rest}>
       {children}
     </Comp>
   )

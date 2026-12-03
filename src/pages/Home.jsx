@@ -65,13 +65,13 @@ function Programs() {
   return (
     <Section className="!pt-10">
       <SectionTitle center={false} className="!mb-8">Every day brings a<br />new adventure</SectionTitle>
-      <div className="-mx-6 overflow-x-auto px-6 pb-6 [scrollbar-width:thin]">
-        <Stagger className="flex gap-5" gap={0.12}>
+      <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 sm:pb-6 [scrollbar-width:none] md:[scrollbar-width:thin]">
+        <Stagger className="grid auto-cols-[84%] grid-flow-col grid-rows-2 gap-3 sm:auto-cols-[60%] md:flex md:gap-5" gap={0.06}>
           {programs.slice(0, 5).map((p) => (
-            <Item key={p.slug} className="shrink-0">
-              <Link to={`/programs/${p.slug}`} className={`group grid min-h-[220px] w-[min(86vw,430px)] grid-cols-[42%_1fr] overflow-hidden rounded-[30px] ${p.color} transition hover:-translate-y-1.5 hover:shadow-lift`}>
+            <Item key={p.slug} className="md:shrink-0">
+              <Link to={`/programs/${p.slug}`} className={`group grid h-full min-h-[132px] grid-cols-[34%_1fr] overflow-hidden rounded-[22px] md:min-h-[220px] md:w-[min(86vw,430px)] md:grid-cols-[42%_1fr] md:rounded-[30px] ${p.color} transition hover:-translate-y-1.5 hover:shadow-lift`}>
                 <Photo name={p.img} />
-                <div className="flex flex-col justify-between gap-3 p-6"><div><h3 className="text-2xl">{p.name}</h3><p className="mt-2 text-sm opacity-80">{p.short}</p></div><span className="w-max rounded-full bg-white px-4 py-2 text-sm font-semibold">Show details</span></div>
+                <div className="flex flex-col justify-between gap-2 p-3.5 md:gap-3 md:p-6"><div><h3 className="text-lg md:text-2xl">{p.name}</h3><p className="mt-1 line-clamp-2 text-[0.8rem] opacity-80 md:mt-2 md:text-sm">{p.short}</p></div><span className="w-max rounded-full bg-white px-3 py-1.5 text-xs font-semibold md:px-4 md:py-2 md:text-sm">Show details</span></div>
               </Link>
             </Item>
           ))}

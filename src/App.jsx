@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 const Home = lazy(() => import('./pages/Home.jsx'))
@@ -26,7 +26,15 @@ const VirtualTour = lazy(() => import('./pages/VirtualTour.jsx'))
 const Portal = lazy(() => import('./pages/Portal.jsx'))
 const Safety = lazy(() => import('./pages/Safety.jsx'))
 
+const preload = () => Promise.all([
+  import('./pages/About.jsx'), import('./pages/Programs.jsx'), import('./pages/News.jsx'), import('./pages/Teachers.jsx'), import('./pages/Gallery.jsx'),
+  import('./pages/DailyPlan.jsx'), import('./pages/Facilities.jsx'), import('./pages/Admissions.jsx'), import('./pages/Events.jsx'), import('./pages/Faq.jsx'),
+  import('./pages/Careers.jsx'), import('./pages/Contact.jsx'), import('./pages/Reviews.jsx'), import('./pages/Menu.jsx'), import('./pages/VirtualTour.jsx'),
+  import('./pages/Portal.jsx'), import('./pages/Safety.jsx'), import('./pages/Legal.jsx'), import('./pages/NotFound.jsx'),
+])
+
 export default function App() {
+  useEffect(() => { const t = setTimeout(preload, 300); return () => clearTimeout(t) }, [])
   return (
     <Suspense fallback={<div className="grid min-h-[60vh] place-items-center"><span className="size-10 animate-spin rounded-full border-4 border-peach border-t-maroon" /></div>}>
     <Routes>

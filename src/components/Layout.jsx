@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useSpring } from './motion.jsx'
 import Header from './Header.jsx'
@@ -9,6 +9,10 @@ import SeasonFX from './SeasonFX.jsx'
 import ThemeSwitcher from './ThemeSwitcher.jsx'
 import { AppBar, BottomNav } from './AppShell.jsx'
 
+/** Desktop: cross-fade pages. Mobile: swap instantly (no lingering exit stage) */
+function Presence({ mobile, children }) {
+  return mobile ? <>{children}</> : <AnimatePresence mode="wait" initial={false}>{children}</AnimatePresence>
+}
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const x = useSpring(scrollYProgress, { stiffness: 120, damping: 24 })
@@ -40,11 +44,11 @@ export default function Layout() {
       <ScrollProgress />
       <Header />
       <AppBar />
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.main key={pathname} id="main" initial={{ opacity: 0, ...enter }} animate={{ opacity: 1, x: 0, y: 0 }} exit={{ opacity: 0, x: isMobile ? -16 : 0, y: isMobile ? 0 : -10 }} transition={{ duration: isMobile ? 0.22 : 0.35, ease: [0.22, 1, 0.36, 1] }} className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
-          <Outlet />
+      <Presence mobile={isMobile}>
+        <motion.main key={pathname} id="main" initial={{ opacity: isMobile ? 0.4 : 0, ...enter }} animate={{ opacity: 1, x: 0, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: isMobile ? 0.2 : 0.35, ease: [0.22, 1, 0.36, 1] }} className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+          <Suspense fallback={<div className="grid min-h-[60vh] place-items-center"><span className="size-9 animate-spin rounded-full border-4 border-peach border-t-maroon" /></div>}><Outlet /></Suspense>
         </motion.main>
-      </AnimatePresence>
+      </Presence>
       <Footer />
       <BottomNav />
       <Floating />
