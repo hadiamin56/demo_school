@@ -5,8 +5,10 @@ import { motion } from './motion.jsx'
 export const Field = ({ label, children }) => <label className="grid gap-1.5 text-sm font-semibold">{label}{children}</label>
 export const Input = (p) => <input className="field" {...p} />
 
-export function Chips({ label, options, name }) {
-  const [v, setV] = useState(options[0])
+export function Chips({ label, options, name, value, onChange }) {
+  const [inner, setInner] = useState(options[0])
+  const v = value ?? inner
+  const setV = (o) => { setInner(o); onChange?.(o) }
   return (
     <div>
       <p className="mb-2 text-sm font-semibold">{label}</p>
@@ -19,8 +21,10 @@ export function Chips({ label, options, name }) {
     </div>
   )
 }
-export function Check({ children, className = '' }) {
-  const [on, setOn] = useState(false)
+export function Check({ children, className = '', checked, onChange }) {
+  const [inner, setInner] = useState(false)
+  const on = checked ?? inner
+  const setOn = (v) => { setInner(v); onChange?.(v) }
   return (
     <button type="button" role="checkbox" aria-checked={on} onClick={() => setOn(!on)} className={`flex w-full items-center gap-3 rounded-3xl bg-white px-5 py-4 text-left font-medium shadow-soft transition hover:-translate-y-0.5 ${className}`}>
       <span className={`grid size-7 shrink-0 place-items-center rounded-lg transition ${on ? 'bg-maroon text-white' : 'bg-cream ring-2 ring-inset ring-[#d8c6bb]'}`}>

@@ -36,3 +36,13 @@ Page transitions · scroll-reveal and staggered lists · animated hero with para
 - Colors and fonts: the `@theme` block in `src/index.css`
 - Replace `public/videos/hero.mp4` with your own hero video (same filename).
 - Fees, events, menu and phone numbers are placeholders — update them before launch.
+
+## Collecting applications
+
+The Admissions page unlocks its **Apply now** form once every document in the checklist is ticked. On submit the application is saved in the visitor's browser (`localStorage` key `kg-applications`) and a reference number is shown.
+
+To receive applications for real, set `VITE_APPLY_ENDPOINT` to a URL that accepts a JSON `POST` (Formspree, a Google Apps Script web app, or your own API) before building:
+
+```bash
+VITE_APPLY_ENDPOINT=https://example.com/your-endpoint npm run build
+```
