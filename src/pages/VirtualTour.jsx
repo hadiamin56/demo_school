@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { useRef, useState } from 'react'
 import { motion, Reveal, Stagger, Item } from '../components/motion.jsx'
 import Icon from '../components/Icon.jsx'
@@ -15,7 +16,7 @@ export default function VirtualTour() {
       <Section className="!pt-2">
         <Reveal scale={0.95}>
           <div className="relative mx-auto aspect-video max-w-[1000px] overflow-hidden rounded-[34px] bg-black shadow-lift">
-            <video ref={v} controls={on} playsInline poster="/images/hero-poster.jpg" className="size-full object-cover"><source src="/videos/hero.mp4" type="video/mp4" /></video>
+            <video ref={v} controls={on} playsInline poster={asset('images/hero-poster.jpg')} className="size-full object-cover"><source src={asset('videos/hero.mp4')} type="video/mp4" /></video>
             {!on && <button aria-label="Play tour video" onClick={() => { setOn(true); setTimeout(() => v.current.play(), 50) }} className="absolute inset-0 grid place-items-center bg-maroon/30 transition hover:bg-maroon/20">
               <motion.span animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 2, repeat: Infinity }} className="grid size-24 place-items-center rounded-full bg-white text-maroon shadow-lift"><Icon name="play" className="ml-1 size-9" /></motion.span></button>}
           </div>
@@ -24,7 +25,7 @@ export default function VirtualTour() {
       <Section className="!pt-0">
         <div className="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[30px] shadow-lift">
-            <motion.img key={i} src={`/images/${stops[i][1]}.jpg`} alt={stops[i][0]} initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="absolute inset-0 size-full object-cover" />
+            <motion.img key={i} src={asset(`images/${stops[i][1]}.jpg`)} alt={stops[i][0]} initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-dark/90 to-transparent p-7 text-white"><h3 className="text-2xl">{stops[i][0]}</h3><p className="opacity-90">{stops[i][2]}</p></div>
           </div>
           <div className="grid gap-3">

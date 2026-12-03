@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from './motion.jsx'
@@ -58,7 +59,7 @@ export default function Header() {
                     <MegaList title="Discover" items={NAV_DISCOVER} />
                     <MegaList title="Families" items={NAV_FAMILIES} />
                     <Link to="/admissions" className="group relative flex min-h-[280px] items-end overflow-hidden rounded-[20px] text-white">
-                      <img src="/images/04_teacher_and_child.jpg" alt="" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-110" />
+                      <img src={asset('images/04_teacher_and_child.jpg')} alt="" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-110" />
                       <span className="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 to-transparent to-65%" />
                       <span className="relative grid p-4"><b className="font-display text-lg">Admissions open</b><small className="opacity-85">2026–27 · limited seats</small></span>
                       <span className="absolute right-3.5 top-3.5 grid size-9 place-items-center rounded-full bg-white text-maroon transition group-hover:rotate-[-35deg]"><Icon name="arrow" className="size-4" /></span>

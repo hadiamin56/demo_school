@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, Reveal, Stagger, Item, Counter } from '../components/motion.jsx'
@@ -36,7 +37,7 @@ function Hero() {
             <Button to="/contact" arrow>Schedule a tour</Button><Button to="/programs" variant="ghost">Explore programs</Button>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-9 flex items-center gap-4">
-            <div className="flex">{['03_portrait_of_a_child', '07_gallery_01', '07_gallery_05', '07_gallery_11'].map((n, i) => <img key={n} src={`/images/${n}.jpg`} alt="" className={`size-11 rounded-full border-[3px] border-cream object-cover ${i ? '-ml-3' : ''}`} />)}</div>
+            <div className="flex">{['03_portrait_of_a_child', '07_gallery_01', '07_gallery_05', '07_gallery_11'].map((n, i) => <img key={n} src={asset(`images/${n}.jpg`)} alt="" className={`size-11 rounded-full border-[3px] border-cream object-cover ${i ? '-ml-3' : ''}`} />)}</div>
             <div><Stars /><small className="block opacity-75">Loved by 250+ families</small></div>
           </motion.div>
         </div>
@@ -45,7 +46,7 @@ function Hero() {
           <motion.span className="absolute -bottom-6 -right-12 -z-10 size-48 rounded-full bg-[#f4d7d0]" animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 6, repeat: Infinity, delay: 1 }} />
           <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, delay: 0.2 }}
             className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[36px] border-8 border-white bg-black shadow-[0_34px_70px_rgb(79_37_48/0.22)]">
-            <video ref={v} autoPlay muted loop playsInline preload="auto" poster="/images/hero-poster.jpg" aria-label="Children learning and playing at Kindergarten" className="absolute inset-0 size-full object-cover"><source src="/videos/hero.mp4" type="video/mp4" /></video>
+            <video ref={v} autoPlay muted loop playsInline preload="auto" poster={asset('images/hero-poster.jpg')} aria-label="Children learning and playing at Kindergarten" className="absolute inset-0 size-full object-cover"><source src={asset('videos/hero.mp4')} type="video/mp4" /></video>
             <button aria-label={playing ? 'Pause video' : 'Play video'} onClick={() => { playing ? v.current.pause() : v.current.play(); setPlaying(!playing) }} className="absolute bottom-4 left-1/2 grid size-11 -translate-x-1/2 place-items-center rounded-full bg-white/85 transition hover:scale-110"><Icon name={playing ? 'pause' : 'play'} className="size-4" /></button>
           </motion.div>
           <motion.div style={{ y: y2 }} className="absolute -left-6 top-24 hidden sm:block">

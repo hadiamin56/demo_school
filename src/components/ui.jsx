@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { Link } from 'react-router-dom'
 import { motion } from './motion.jsx'
 import Icon from './Icon.jsx'
@@ -38,7 +39,7 @@ export const Section = ({ children, className = '', id }) => <section id={id} cl
 export function Photo({ name, alt = '', className = '', hover = true, ...rest }) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <motion.img src={`/images/${name}.jpg`} alt={alt} loading="lazy" className="absolute inset-0 size-full object-cover" whileHover={hover ? { scale: 1.07 } : undefined} transition={{ duration: 0.6 }} {...rest} />
+      <motion.img src={asset(`images/${name}.jpg`)} alt={alt} loading="lazy" className="absolute inset-0 size-full object-cover" whileHover={hover ? { scale: 1.07 } : undefined} transition={{ duration: 0.6 }} {...rest} />
     </div>
   )
 }

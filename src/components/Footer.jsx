@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { Link } from 'react-router-dom'
 import { Reveal, motion } from './motion.jsx'
 import Icon from './Icon.jsx'
@@ -25,7 +26,7 @@ export function CTA() {
               <p className="mb-7 mt-4 max-w-md opacity-90">Come and see our classrooms, meet our teachers and watch children at play. Tours take just 30 minutes.</p>
               <div className="flex flex-wrap gap-3.5"><Button to="/contact" variant="light" arrow>Schedule a tour</Button><Button to="/admissions" variant="ghostw">How to apply</Button></div>
             </div>
-            <div className="relative min-h-[230px]"><img src="/images/10_call_to_action_banner.jpg" alt="" loading="lazy" className="absolute inset-0 size-full rounded-b-[40px] object-cover md:rounded-b-none md:rounded-l-[260px]" /></div>
+            <div className="relative min-h-[230px]"><img src={asset('images/10_call_to_action_banner.jpg')} alt="" loading="lazy" className="absolute inset-0 size-full rounded-b-[40px] object-cover md:rounded-b-none md:rounded-l-[260px]" /></div>
           </div>
         </Reveal>
       </div>

@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { Link } from 'react-router-dom'
 import { motion, Reveal, Stagger, Item, useScroll, useTransform } from '../components/motion.jsx'
 import Icon from '../components/Icon.jsx'
@@ -12,7 +13,7 @@ export default function About() {
   return (
     <>
       <PageHero title={<>A Place to Learn<br />Play &amp; Grow</>} crumb="About" sub="A happy place where little minds learn, explore, and grow every day." />
-      <div className="container-x -mt-10"><Reveal scale={0.95}><div className="relative h-[min(520px,60vw)] overflow-hidden rounded-[34px] shadow-lift"><motion.img style={{ scale }} src="/images/02_about_hero.jpg" alt="Teacher reading to children" className="size-full object-cover" /></div></Reveal></div>
+      <div className="container-x -mt-10"><Reveal scale={0.95}><div className="relative h-[min(520px,60vw)] overflow-hidden rounded-[34px] shadow-lift"><motion.img style={{ scale }} src={asset('images/02_about_hero.jpg')} alt="Teacher reading to children" className="size-full object-cover" /></div></Reveal></div>
 
       <Section>
         <div className="grid gap-10 md:grid-cols-[200px_1fr]">
